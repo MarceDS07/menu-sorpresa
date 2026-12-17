@@ -34,6 +34,8 @@ h1{font:italic 400 clamp(44px,8vw,64px)/1.05 "Cormorant Garamond",Garamond,Georg
 .course.open .reveal{opacity:1;visibility:visible;transition:opacity .9s ease .15s}
 .seal{align-self:center;justify-self:center;color:var(--soft);font-style:italic;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 18px;transition:opacity .5s ease,transform .5s ease}
 .seal svg{width:64px;height:64px}
+.hint{margin:4px auto 0;max-width:22em;font-size:20px;color:var(--ink);font-style:italic;line-height:1.4}
+.hint::before{content:"";display:block;width:40px;margin:6px auto 14px;border-top:1px solid var(--rule)}
 .course.open .seal{opacity:0;transform:scale(.85)}
 .dish{margin:0 auto 20px;max-width:30em}
 .dish h3{font:500 22px/1.25 "Cormorant Garamond",Garamond,Georgia,serif;margin:0}
@@ -60,19 +62,19 @@ h1{font:italic 400 clamp(44px,8vw,64px)/1.05 "Cormorant Garamond",Garamond,Georg
 <script>
 {
   const cursos = [
-    ['Antipasto', 'Entrada · picada al centro'],
-    ['Piatto principale', 'Plato principal'],
-    ['Dolce', 'Postre']
+    ['Antipasto', 'Entrada · picada al centro', 'Nació en el campo, entre campesinos que no querían desperdiciar nada.'],
+    ['Piatto principale', 'Plato principal', 'Su nombre lo inventaron los griegos, pero fue Bologna quien la hizo famosa.'],
+    ['Dolce', 'Postre', 'El más joven de la mesa: dos regiones de Italia todavía se pelean por haberlo creado.']
   ];
   const orn = '<svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M0 9h56M94 9h56" stroke="currentColor"/><path d="M75 2l7 7-7 7-7-7z" fill="none" stroke="currentColor"/><circle cx="62" cy="9" r="1.6" fill="currentColor"/><circle cx="88" cy="9" r="1.6" fill="currentColor"/></svg>';
   const seal = '<div class="seal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c5 0 7 4 11 5s9-1 11 3 0 8 2 12 5 6 4 10-5 5-6 9 1 9-3 11-8 0-12 3-6 6-11 6-7-4-11-5-9 1-11-3 0-8-2-12-5-6-4-10 5-5 6-9-1-9 3-11 8 0 12-3 6-6 11-6z" fill="var(--wine)"/><circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><text x="32" y="39" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="22" fill="#fff" fill-opacity=".8">M</text></svg><span>se descubre en la mesa</span></div>';
 
   const menu = document.getElementById('menu');
-  menu.innerHTML = orn + cursos.map(([it, es], i) => `
+  menu.innerHTML = orn + cursos.map(([it, es, hint], i) => `
     <section class="course" id="c${i+1}">
       <h2>${it}</h2>
       <p class="es">${es}</p>
-      <div class="stage"><div class="reveal" aria-live="polite"></div>${seal}</div>
+      <div class="stage"><div class="reveal" aria-live="polite"></div>${seal.replace('</div>', `<p class="hint">${hint}</p></div>`)}</div>
     </section>${orn}`).join('');
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
