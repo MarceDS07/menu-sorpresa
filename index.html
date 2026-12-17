@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú sorpresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9e2d3,#14110e);
+--paper:light-dark(#f8f3e8,#1e1a15);
+--ink:light-dark(#231d17,#ece3d0);
+--soft:light-dark(#6a5f52,#b3a893);
+--wine:light-dark(#7d1d1f,#c9564f);
+--rule:light-dark(#b9ab93,#5a4f42)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:19px/1.5 "Cormorant Garamond",Garamond,Georgia,serif;overflow-x:clip;padding:clamp(16px,4vw,48px) max(4vw,16px)}
+.carta{max-width:680px;margin:0 auto;background:var(--paper);padding:10px;box-shadow:0 1px 0 var(--rule),0 20px 50px -30px #0006}
+.frame{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:-6px;padding:clamp(32px,6vw,64px) clamp(20px,6vw,64px);text-align:center}
+.sc{font-family:"Cormorant SC",Garamond,Georgia,serif;font-weight:500;letter-spacing:.04em}
+.top{color:var(--soft);font-size:17px;margin:0}
+h1{font:italic 400 clamp(44px,8vw,64px)/1.05 "Cormorant Garamond",Garamond,Georgia,serif;margin:6px 0 4px}
+.sub{color:var(--soft);font-style:italic;margin:0}
+.orn{display:block;width:150px;height:18px;margin:26px auto;color:var(--rule)}
+.course{padding:8px 0}
+.course h2{font:600 clamp(26px,4vw,30px)/1.1 "Cormorant SC",Garamond,Georgia,serif;letter-spacing:.06em;margin:0;color:var(--wine)}
+.course .es{margin:2px 0 18px;font-style:italic;color:var(--soft)}
+.stage{display:grid}
+.stage>*{grid-area:1/1}
+.reveal{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.course.open .reveal{opacity:1;visibility:visible;transition:opacity .9s ease .15s}
+.seal{align-self:center;justify-self:center;color:var(--soft);font-style:italic;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 18px;transition:opacity .5s ease,transform .5s ease}
+.seal svg{width:64px;height:64px}
+.course.open .seal{opacity:0;transform:scale(.85)}
+.dish{margin:0 auto 20px;max-width:30em}
+.dish h3{font:500 22px/1.25 "Cormorant Garamond",Garamond,Georgia,serif;margin:0}
+.dish p{margin:2px 0 0;color:var(--soft);font-style:italic}
+.note{display:block;margin-top:4px;font:500 15px "Cormorant SC",Garamond,Georgia,serif;letter-spacing:.05em;color:var(--wine)}
+.alt{max-width:24em;margin-inline:auto}
+.alt::before{content:"";display:block;width:40px;margin:0 auto 18px;border-top:1px solid var(--rule)}
+.foot{margin:6px 0 0;color:var(--soft);font-size:16px;font-style:italic}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<article class="carta">
+<div class="frame">
+  <p class="top sc">Questa sera</p>
+  <h1>Il Menù</h1>
+  <p class="sub">Una cena in tre tempi</p>
+  <div id="menu"></div>
+  <p class="foot">Buon appetito</p>
+</div>
+</article>
+
+<script>
+{
+  const cursos = [
+    ['Antipasto', 'Entrada · picada al centro'],
+    ['Piatto principale', 'Plato principal'],
+    ['Dolce', 'Postre']
+  ];
+  const orn = '<svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M0 9h56M94 9h56" stroke="currentColor"/><path d="M75 2l7 7-7 7-7-7z" fill="none" stroke="currentColor"/><circle cx="62" cy="9" r="1.6" fill="currentColor"/><circle cx="88" cy="9" r="1.6" fill="currentColor"/></svg>';
+  const seal = '<div class="seal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c5 0 7 4 11 5s9-1 11 3 0 8 2 12 5 6 4 10-5 5-6 9 1 9-3 11-8 0-12 3-6 6-11 6-7-4-11-5-9 1-11-3 0-8-2-12-5-6-4-10 5-5 6-9-1-9 3-11 8 0 12-3 6-6 11-6z" fill="var(--wine)"/><circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><text x="32" y="39" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="22" fill="#fff" fill-opacity=".8">M</text></svg><span>se descubre en la mesa</span></div>';
+
+  const menu = document.getElementById('menu');
+  menu.innerHTML = orn + cursos.map(([it, es], i) => `
+    <section class="course" id="c${i+1}">
+      <h2>${it}</h2>
+      <p class="es">${es}</p>
+      <div class="stage"><div class="reveal" aria-live="polite"></div>${seal}</div>
+    </section>${orn}`).join('');
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  let last = '';
+
+  const render = pasos => {
+    cursos.forEach((_, i) => {
+      const c = document.getElementById('c' + (i+1));
+      const box = c.querySelector('.reveal');
+      const platos = Array.isArray(pasos[i]) ? pasos[i] : null;
+      const key = JSON.stringify(platos);
+      if (box.dataset.key === key) return;
+      box.dataset.key = key;
+      box.replaceChildren(...(platos || []).map(p => {
+        const d = el('div', p.alt ? 'dish alt' : 'dish');
+        d.append(el('h3', '', String(p.name ?? '')), el('p', '', String(p.desc ?? '')));
+        if (p.note) d.append(el('span', 'note', String(p.note)));
+        return d;
+      }));
+      c.classList.toggle('open', !!platos);
+    });
+  };
+
+  const check = async () => {
+    try {
+      const r = await fetch('pasos.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const txt = await r.text();
+      if (txt === last) return;
+      last = txt;
+      const d = JSON.parse(txt);
+      if (Array.isArray(d.pasos)) render(d.pasos);
+    } catch (e) {}
+  };
+  check();
+  setInterval(check, 15000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+}
+</script>
+</body>
+</html>
